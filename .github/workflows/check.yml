@@ -1,0 +1,12 @@
+name: Tap syntax
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ruby -c Formula/osbox-cli.rb
+      - run: ruby -c Casks/osbox.rb
+      - run: ruby -c Casks/osbox-model.rb
